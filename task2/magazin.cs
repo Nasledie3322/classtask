@@ -1,91 +1,30 @@
-
-public class Product
+class Post
 {
-    public string Name { get; }
-    public decimal Price { get; }
-    public int Stock { get; set; }
-
-    public Product(string name, decimal price, int stock)
+    public string Text;
+    public int Likes;
+    public string[] Comments;
+    public Post(string text, int likes, string[] comments)
     {
-        Name = name;
-        Price = price;
-        Stock = stock;
+        Text = text;
+        Likes = likes;
+        Comments = comments;
     }
-}
-
-public class Order
-{
-    public Dictionary<Product, int> Items { get; private set; }
-
-    public Order()
+    public void SetPost(string Text)
     {
-        Items = new Dictionary<Product, int>();
+        this.Text = Text;
     }
-
-    public void AddProduct(Product product, int quantity)
+    public void AddLike()
     {
-        if (product.Stock < quantity)
-        {
-            Console.WriteLine($"Недостаточно товара '{product.Name}' на складе.");
-            return;
-        }
-
-        if (Items.ContainsKey(product))
-        {
-            Items[product] += quantity;
-        }
-        else
-        {
-            Items.Add(product, quantity);
-        }
-
-        product.Stock -= quantity;
+        Likes++;
     }
-
-    public void RemoveProduct(Product product)
+    public void AddComment(string comment)
     {
-        if (Items.ContainsKey(product))
-        {
-            product.Stock += Items[product];
-            Items.Remove(product);
-        }
-        else
-        {
-            Console.WriteLine($"Товар '{product.Name}' не найден в заказе.");
-        }
+    var commentsList = new List<string>(Comments);
+    commentsList.Add(comment);
+    Comments = commentsList.ToArray();
     }
-
-    public decimal TotalPrice()
+    public string GetInfo()
     {
-        decimal total = 0;
-        foreach (var item in Items)
-        {
-            total += item.Key.Price * item.Value;
-        }
-        return total;
-    }
-
-    public void PrintReceipt()
-    {
-        Console.WriteLine("Чек:");
-        int totalQuantity = 0;
-
-        foreach (var item in Items)
-        {
-            Console.WriteLine($"{item.Value} x {item.Key.Name} = {item.Key.Price * item.Value}");
-            totalQuantity += item.Value;
-        }
-
-        Console.WriteLine($"Общее количество товаров: {totalQuantity}");
-        Console.WriteLine($"Общая сумма: {TotalPrice()}");
-    }
-
-    public void ClearOrder()
-    {
-        foreach (var item in Items)
-        {
-            item.Key.Stock += item.Value;
-        }
-        Items.Clear();
+        return $"text: {Text}\nLikes: {Likes}\nComentaria: {string.Join(", ", Comments)}";
     }
 }

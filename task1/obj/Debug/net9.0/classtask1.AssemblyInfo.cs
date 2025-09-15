@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("classtask1")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+195d19efc346e07f4ce931e557a342eadf7e6659")]
 [assembly: System.Reflection.AssemblyProductAttribute("classtask1")]
 [assembly: System.Reflection.AssemblyTitleAttribute("classtask1")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
